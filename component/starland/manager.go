@@ -99,7 +99,7 @@ func (m *Manager) Configure(cfg Config) error {
 	if err := normalizeConfig(&cfg); err != nil {
 		return err
 	}
-	runtime := &runtimeConfig{Config: cfg, httpClient: &http.Client{Timeout: time.Duration(cfg.TimeoutSeconds) * time.Second}}
+	runtime := &runtimeConfig{Config: cfg, httpClient: &http.Client{Timeout: time.Duration(cfg.TimeoutSeconds) * time.Second, Transport: gatewayTransport()}}
 	ctx, cancel := context.WithCancel(context.Background())
 	m.mu.Lock()
 	oldConfig := m.config
