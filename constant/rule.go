@@ -24,6 +24,7 @@ const (
 	DSCP
 	InUser
 	InName
+	InSNI
 	InType
 	ProcessName
 	ProcessPath
@@ -84,6 +85,8 @@ func (rt RuleType) String() string {
 		return "InUser"
 	case InName:
 		return "InName"
+	case InSNI:
+		return "InSNI"
 	case InType:
 		return "InType"
 	case ProcessName:

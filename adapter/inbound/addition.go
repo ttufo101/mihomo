@@ -26,6 +26,12 @@ func WithInUser(user string) Addition {
 	}
 }
 
+func WithInSNI(sni string) Addition {
+	return func(metadata *C.Metadata) {
+		metadata.InSNI = sni
+	}
+}
+
 func WithSpecialRules(specialRules string) Addition {
 	return func(metadata *C.Metadata) {
 		metadata.SpecialRules = specialRules

@@ -205,6 +205,13 @@ func (l *Listener) AddrList() (addrList []net.Addr) {
 	return
 }
 
+func sniFromConn(conn net.Conn) string {
+	if tc, ok := conn.(*tls.Conn); ok {
+		return tc.ConnectionState().ServerName
+	}
+	return ""
+}
+
 func (l *Listener) HandleConn(conn net.Conn, h *sing.ListenerHandler) {
 	ctx := context.TODO()
 	defer conn.Close()
@@ -215,6 +222,9 @@ func (l *Listener) HandleConn(conn net.Conn, h *sing.ListenerHandler) {
 	_, err := b.ReadOnceFrom(conn)
 	if err != nil {
 		return
+	}
+	if sni := sniFromConn(conn); sni != "" {
+		ctx = sing.WithAdditions(ctx, inbound.WithInSNI(sni))
 	}
 	conn = bufio.NewCachedConn(conn, b)
 
